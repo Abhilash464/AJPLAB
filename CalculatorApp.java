@@ -1,0 +1,189 @@
+import javax.swing.*;
+
+import java.awt.*;
+
+import java.awt.event.*;
+
+public class CalculatorApp extends JFrame implements ActionListener {
+
+ private JTextField num1Field, num2Field, resultField;
+
+ private JButton addButton, subButton, mulButton, divButton,modButton,clearButton,backButton;
+
+ public CalculatorApp() {
+
+ setTitle("Basic Arithmetic Calculator");
+
+ setSize(400, 250);
+
+ setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+ setLayout(new GridLayout(5, 2, 10, 10));
+
+ // UI Components
+
+ add(new JLabel("Enter Number 1:"));
+
+ num1Field = new JTextField();
+
+ num1Field.setBackground(new Color(255, 255, 200)); // light yellow
+
+ num1Field.setForeground(Color.BLACK);
+
+ add(num1Field);
+
+ add(new JLabel("Enter Number 2:"));
+
+ num2Field = new JTextField();
+
+ num2Field.setBackground(new Color(255, 255, 200)); // light yellow
+
+ num2Field.setForeground(Color.BLACK);
+
+ add(num2Field);
+
+ addButton = new JButton("Add");
+
+ subButton = new JButton("Subtract");
+
+ mulButton = new JButton("Multiply");
+
+ divButton = new JButton("Divide");
+
+ modButton = new JButton("Modulus");
+
+ backButton = new JButton("Backspace");
+
+ clearButton = new JButton("Clear");
+
+ addButton.addActionListener(this);
+
+ subButton.addActionListener(this);
+
+ mulButton.addActionListener(this);
+
+ divButton.addActionListener(this);
+
+ modButton.addActionListener(this);
+
+ backButton.addActionListener(this);
+
+ clearButton.addActionListener(this);
+
+ add(addButton);
+
+ add(subButton);
+
+ add(mulButton);
+
+ add(divButton);
+
+ add(modButton);
+
+ add(backButton);
+
+ add(clearButton);
+
+ add(new JLabel("Result:"));
+
+ resultField = new JTextField();
+
+ resultField.setEditable(false);
+
+ resultField.setBackground(new Color(200, 255, 200)); // light green
+
+ resultField.setForeground(Color.BLACK);
+
+ add(resultField);
+
+ setVisible(true);
+
+ }
+
+ public void actionPerformed(ActionEvent e) {
+
+ try {
+
+  double num1 = Double.parseDouble(num1Field.getText());
+
+  double num2 = Double.parseDouble(num2Field.getText());
+
+  double result = 0;
+
+  if (e.getSource() == addButton) {
+
+  result = num1 + num2;
+
+  } else if (e.getSource() == subButton) {
+
+  result = num1 - num2;
+
+  } else if (e.getSource() == mulButton) {
+
+  result = num1 * num2;
+
+  } else if (e.getSource() == divButton) {
+
+  if (num2 == 0) {
+
+   resultField.setText("Cannot divide by zero");
+
+   return;
+
+  } else {
+
+   result = num1 / num2;
+
+ }
+
+ } else if (e.getSource() == modButton){
+
+   result = num1 % num2;
+
+  }else if (e.getSource() == backButton){
+
+ JTextField activeField= null;
+
+ if (activeField != null) {
+
+   String currentText = activeField.getText();
+
+   if (!currentText.isEmpty()) {
+
+   currentText = currentText.substring(0, currentText.length() - 1);
+
+   activeField.setText(currentText);
+
+   }
+
+  }
+
+  return;
+
+  }else if (e.getSource() == clearButton){
+
+  num1Field.setText(" ");
+
+  num2Field.setText(" ");
+
+ resultField.setText(" ");
+
+  }
+
+  resultField.setText(String.valueOf(result));
+
+ } catch (NumberFormatException ex) {
+
+  resultField.setText("Invalid Input");
+
+ }
+
+ }
+
+ public static void main(String[] args) {
+
+ new CalculatorApp();
+
+ }
+
+}
